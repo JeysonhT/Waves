@@ -1,0 +1,150 @@
+<section
+  class="overflow-hidden rounded-2xl border border-line bg-panel/80"
+  aria-label="Pistas encontradas"
+>
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[860px] table-fixed border-collapse text-sm">
+      <thead>
+        <tr>
+          <th
+            class="tech h-[42px] w-12 border-b border-line bg-panel/70 px-3.5 pr-1 text-right whitespace-nowrap text-faint"
+            scope="col"
+          >
+            #
+          </th>
+          @for (column of columns; track column.key; let c = $index) {
+            <th
+              scope="col"
+              [class]="
+                'tech h-[42px] border-b border-line bg-panel/70 px-3.5 whitespace-nowrap text-faint ' +
+                column.thClass
+              "
+              [attr.aria-sort]="ariaSort(column.key)"
+            >
+              <button
+                class="inline-flex items-center gap-1.5 rounded-sm py-1 text-inherit uppercase transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                type="button"
+                (click)="sort.emit(column.key)"
+              >
+                <span class="hidden text-faint/50 xl:inline">{{
+                  (c + 1).toString().padStart(2, "0")
+                }}</span>
+                {{ column.label }}
+                <span
+                  class="material-icons text-[15px] text-accent"
+                  [class.opacity-40]="indicator(column.key) === 'unfold_more'"
+                  aria-hidden="true"
+                  >{{ indicator(column.key) }}</span
+                >
+              </button>
+            </th>
+          }
+          <th
+            class="tech h-[42px] w-14 border-b border-line bg-panel/70 px-2 text-center whitespace-nowrap text-faint"
+            scope="col"
+            title="Añadir pistas a la cola"
+          >
+            Cola
+          </th>
+        </tr>
+      </thead>
+      <tbody class="[&>tr:last-child>td]:border-b-0">
+        @for (track of tracks(); track track.path; let i = $index) {
+          <tr
+            [class]="isCurrent(track) ? activeRowClass : rowClass"
+            tabindex="0"
+            (click)="activate.emit(track)"
+            (keydown)="onRowKeydown($event, track)"
+          >
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] pr-1 text-right align-middle text-[12.5px] text-faint tabular-nums"
+            >
+              @if (isCurrent(track)) {
+                <span
+                  class="inline-flex h-[18px] items-center justify-end text-accent"
+                  aria-hidden="true"
+                >
+                  <app-dot-matrix
+                    [columns]="3"
+                    [rows]="4"
+                    [dot]="3"
+                    [gap]="2"
+                    [active]="isPlaying()"
+                  />
+                </span>
+              } @else {
+                <span
+                  class="tabular-nums group-hover:hidden group-focus-visible:hidden"
+                  >{{ (i + 1).toString().padStart(2, "0") }}</span
+                >
+                <span
+                  class="material-icons ml-auto hidden text-[15px] text-accent group-hover:inline-block group-focus-visible:inline-block"
+                  aria-hidden="true"
+                  >play_arrow</span
+                >
+              }
+            </td>
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] align-middle"
+              [title]="track.path"
+            >
+              <span class="flex items-center gap-2">
+                @if (isCurrent(track)) {
+                  <span
+                    class="inline-block size-1.5 flex-none rounded-full bg-accent"
+                    aria-hidden="true"
+                  ></span>
+                }
+                <span
+                  [class]="
+                    'block truncate font-semibold ' +
+                    (isCurrent(track) ? 'text-accent' : 'text-ink')
+                  "
+                  >{{ track.title }}</span
+                >
+              </span>
+            </td>
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] align-middle text-muted"
+              [title]="track.artist ?? ''"
+            >
+              <span class="block truncate">{{ track.artist ?? "—" }}</span>
+            </td>
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] align-middle text-muted"
+              [title]="track.album ?? ''"
+            >
+              <span class="block truncate">{{ track.album ?? "—" }}</span>
+            </td>
+            <td class="border-b border-line/60 px-3.5 py-[11px] align-middle">
+              <span [class]="formatChipClass(track.format)" [title]="formatDetails(track)">{{
+                track.format
+              }}</span>
+            </td>
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] text-right align-middle whitespace-nowrap text-muted tabular-nums"
+            >
+              {{ formatDuration(track.durationMs) }}
+            </td>
+            <td
+              class="border-b border-line/60 px-3.5 py-[11px] text-right align-middle whitespace-nowrap text-muted tabular-nums"
+            >
+              {{ formatBytes(track.sizeBytes) }}
+            </td>
+            <td class="border-b border-line/60 px-2 py-[11px] text-center align-middle">
+              <button
+                class="mx-auto grid size-8 place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                type="button"
+                title="Añadir a la cola"
+                [attr.aria-label]="'Añadir ' + track.title + ' a la cola'"
+                (click)="onAddToQueue($event, track)"
+              >
+                <span class="material-icons text-[18px]" aria-hidden="true">playlist_add</span>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<div class="relative" data-theme-menu>
+  <button
+    [class]="buttonClass()"
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="themeStore.menuOpen()"
+    aria-controls="theme-menu"
+    aria-label="Cambiar tema de la interfaz"
+    title="Tema de la interfaz"
+  >
+    <span class="material-icons text-[17px]" aria-hidden="true">palette</span>
+    <span class="hidden sm:inline">{{ themeStore.currentTheme().name }}</span>
+    <span class="material-icons text-[17px] opacity-70" aria-hidden="true">{{
+      themeStore.menuOpen() ? "expand_less" : "expand_more"
+    }}</span>
+  </button>
+
+  @if (themeStore.menuOpen()) {
+    <div
+      id="theme-menu"
+      class="absolute top-[calc(100%+10px)] right-0 z-50 w-[276px] rounded-2xl border border-line bg-panel p-1.5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.85)]"
+      role="group"
+      aria-label="Temas disponibles"
+    >
+      <p class="tech px-2.5 pt-2 pb-1.5 text-faint">Tema visual</p>
+      @for (option of themeStore.themes; track option.id) {
+        <button
+          [class]="optionClass(option.id)"
+          type="button"
+          [attr.aria-pressed]="themeStore.theme() === option.id"
+          (click)="select(option.id)"
+        >
+          <span class="grid flex-none grid-cols-2 gap-0.5" aria-hidden="true">
+            @for (color of option.swatches; track color) {
+              <span
+                class="size-2.5 rounded-full border border-ink-dark/50"
+                [style.background]="color"
+              ></span>
+            }
+          </span>
+          <span class="min-w-0 flex-1">
+            <span
+              class="block font-mono text-[11.5px] font-bold tracking-[0.08em] uppercase"
+              >{{ option.name }}</span
+            >
+            <span class="block truncate text-[11px] text-muted">{{
+              option.description
+            }}</span>
+          </span>
+          @if (themeStore.theme() === option.id) {
+            <span
+              class="material-icons flex-none text-[18px] text-accent"
+              aria-hidden="true"
+              >check</span
+            >
+          }
+        </button>
+      }
+    </div>
+  }
+</div>

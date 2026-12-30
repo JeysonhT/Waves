@@ -1,0 +1,181 @@
+@if (track() || error()) {
+  <footer
+    class="relative flex-none bg-panel/90 backdrop-blur-md"
+    aria-label="Reproductor de audio"
+  >
+    <span class="dot-rule absolute inset-x-0 top-0" aria-hidden="true"></span>
+
+    @if (error()) {
+      <div
+        class="flex items-center justify-between gap-3 border-b border-danger/40 bg-danger/10 px-4 py-2 text-[13px] text-ink sm:px-6"
+        role="alert"
+      >
+        <span class="flex items-center gap-2">
+          <span class="material-icons flex-none text-[17px] text-danger" aria-hidden="true"
+            >error</span
+          >
+          {{ error() }}
+        </span>
+        <button
+          class="grid size-[26px] flex-none place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-danger/20 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          type="button"
+          aria-label="Cerrar aviso"
+          (click)="dismissError.emit()"
+        >
+          <span class="material-icons text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    }
+
+    @if (track(); as current) {
+      <div
+        class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[18px] gap-y-2.5 px-[18px] pt-3.5 pb-3 md:grid-cols-[minmax(0,1fr)_minmax(300px,1.6fr)_minmax(160px,0.8fr)] md:gap-[22px] md:px-6 md:pt-4 md:pb-4"
+      >
+        <div class="flex min-w-0 items-center gap-3">
+          <span
+            class="dot-surface grid size-[46px] flex-none place-items-center rounded-xl border border-line bg-canvas/60 text-accent"
+            aria-hidden="true"
+          >
+            <app-dot-matrix
+              [columns]="5"
+              [rows]="5"
+              [dot]="2.6"
+              [gap]="2.4"
+              [active]="status() === 'playing'"
+            />
+          </span>
+          <div class="flex min-w-0 flex-col gap-1">
+            <span class="truncate text-sm font-semibold" [title]="current.title">{{
+              current.title
+            }}</span>
+            <span
+              class="flex min-w-0 items-center gap-1.5 font-mono text-[10.5px] tracking-[0.02em] text-muted"
+              [title]="
+                (current.artist ?? 'Artista desconocido') + ' · ' + statusLabel()
+              "
+            >
+              <span
+                class="inline-block size-1.5 flex-none rounded-full"
+                [class.bg-accent]="status() === 'playing'"
+                [class.animate-pulse]="status() === 'playing'"
+                [class.bg-faint]="status() !== 'playing'"
+                aria-hidden="true"
+              ></span>
+              <span class="truncate"
+                >{{ current.artist ?? "Artista desconocido" }} · {{ statusLabel() }}</span
+              >
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="col-span-full row-start-2 flex min-w-0 flex-col items-center gap-2 md:col-span-1 md:row-start-auto"
+        >
+          <div class="flex items-center gap-2.5">
+            <button
+              [class]="iconButtonClass"
+              type="button"
+              (click)="previous.emit()"
+              [disabled]="!hasPrevious()"
+              aria-label="Pista anterior"
+              title="Anterior"
+            >
+              <span class="material-icons text-[20px]" aria-hidden="true">skip_previous</span>
+            </button>
+
+            <button
+              class="grid size-11 flex-none place-items-center rounded-full border-0 bg-linear-to-br from-accent to-accent-strong text-ink-dark shadow-[0_8px_18px_-10px_rgba(0,0,0,0.75)] transition hover:scale-105 hover:brightness-[1.06] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              type="button"
+              (click)="togglePlayback.emit()"
+              [attr.aria-label]="playButtonLabel()"
+              [title]="playButtonLabel()"
+            >
+              @if (status() === "playing") {
+                <span class="material-icons text-[22px]" aria-hidden="true">pause</span>
+              } @else {
+                <span class="material-icons text-[24px]" aria-hidden="true">play_arrow</span>
+              }
+            </button>
+
+            <button
+              [class]="iconButtonClass"
+              type="button"
+              (click)="next.emit()"
+              [disabled]="!hasNext()"
+              aria-label="Pista siguiente"
+              title="Siguiente"
+            >
+              <span class="material-icons text-[20px]" aria-hidden="true">skip_next</span>
+            </button>
+
+            <button
+              [class]="iconButtonClass"
+              type="button"
+              (click)="stop.emit()"
+              [disabled]="status() === 'stopped'"
+              aria-label="Detener"
+              title="Detener"
+            >
+              <span class="material-icons text-[19px]" aria-hidden="true">stop</span>
+            </button>
+          </div>
+
+          <div class="flex w-full items-center gap-2.5">
+            <span
+              class="display-dots min-w-11 flex-none text-center text-[15px] leading-none font-black text-ink tabular-nums"
+              >{{ formatClock(positionMs()) }}</span
+            >
+            <input
+              class="range min-w-0 flex-1"
+              type="range"
+              min="0"
+              [max]="durationMs() || 1"
+              step="100"
+              [value]="positionMs()"
+              [style.--fill]="seekFill()"
+              [disabled]="!canSeek()"
+              aria-label="Posición de reproducción"
+              (input)="seekInput.emit($event)"
+              (change)="seekCommit.emit($event)"
+            />
+            <span
+              class="display-dots min-w-11 flex-none text-center text-[15px] leading-none font-black text-muted tabular-nums"
+              >{{ formatClock(durationMs()) }}</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 md:col-start-auto md:row-start-auto"
+        >
+          <button
+            [class]="iconButtonClass"
+            type="button"
+            (click)="toggleMute.emit()"
+            [attr.aria-label]="volume() === 0 ? 'Activar sonido' : 'Silenciar'"
+            [title]="volume() === 0 ? 'Activar sonido' : 'Silenciar'"
+          >
+            <span class="material-icons text-[21px]" aria-hidden="true">{{
+              volume() === 0 ? "volume_off" : "volume_up"
+            }}</span>
+          </button>
+          <input
+            class="range max-w-[110px] min-w-0 flex-1"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            [value]="volumePercent()"
+            [style.--fill]="volumeFill()"
+            aria-label="Volumen"
+            (input)="volumeInput.emit($event)"
+          />
+          <span
+            class="tech min-w-[38px] flex-none text-right text-[10px] text-faint"
+            >{{ volumePercent() }}%</span
+          >
+        </div>
+      </div>
+    }
+  </footer>
+}

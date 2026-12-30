@@ -1,0 +1,81 @@
+<header
+  class="relative z-30 flex flex-none items-center justify-between gap-4 bg-canvas/80 px-4 py-3 backdrop-blur-md sm:px-6"
+>
+  <div class="flex min-w-0 items-center gap-3">
+    <span
+      class="grid size-9 flex-none place-items-center rounded-[10px] border border-line bg-panel text-accent"
+      aria-hidden="true"
+    >
+      <app-dot-matrix
+        [columns]="5"
+        [rows]="4"
+        [dot]="3"
+        [gap]="2"
+        [active]="scanning()"
+      />
+    </span>
+    <span class="flex min-w-0 flex-col">
+      <span
+        class="display-dots flex items-center gap-1.5 text-[20px] leading-none font-black whitespace-nowrap uppercase"
+      >
+        Waveview
+        <span class="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      </span>
+      <span class="tech mt-0.5 hidden text-[9px] whitespace-nowrap text-faint sm:block"
+        >Local audio · engine 01</span
+      >
+    </span>
+    <span
+      class="tech ml-1 hidden rounded-full border border-line px-2.5 py-1 text-faint lg:inline-flex"
+      >Biblioteca local</span
+    >
+  </div>
+
+  <div class="flex flex-none items-center gap-2">
+    <app-theme-picker
+      (menuOpened)="themeMenuOpened.emit()"
+      (selected)="themeSelected.emit()"
+    />
+
+    @if (showQueue()) {
+      <button
+        [class]="queueButtonClass()"
+        type="button"
+        (click)="toggleQueue.emit()"
+        [attr.aria-expanded]="queueOpen()"
+        aria-controls="playback-queue"
+        aria-label="Abrir o cerrar la cola de reproducción"
+        title="Cola de reproducción"
+      >
+        <span class="material-icons text-[17px]" aria-hidden="true">queue_music</span>
+        <span class="hidden sm:inline">Cola</span>
+        @if (queueCount() > 0) {
+          <span
+            class="min-w-[20px] rounded-full bg-accent/15 px-1.5 py-px text-center font-mono text-[10px] font-bold text-accent tabular-nums"
+            >{{ queueCount() }}</span
+          >
+        }
+      </button>
+    }
+
+    <button
+      [class]="folderButtonClass()"
+      type="button"
+      (click)="chooseFolder.emit()"
+      [disabled]="scanning()"
+    >
+      @if (scanning()) {
+        <span
+          class="size-3.5 flex-none animate-spin rounded-full border-2 border-current border-r-transparent"
+          aria-hidden="true"
+        ></span>
+        Analizando…
+      } @else {
+        <span class="material-icons text-[17px]" aria-hidden="true">folder_open</span>
+        {{ folder() ? "Cambiar carpeta" : "Elegir carpeta" }}
+      }
+    </button>
+  </div>
+
+  <span class="dot-rule absolute inset-x-0 bottom-0" aria-hidden="true"></span>
+</header>

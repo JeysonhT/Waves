@@ -1,0 +1,266 @@
+@import "material-icons/iconfont/filled.css" layer(base);
+@import "@fontsource-variable/doto/full.css" layer(base);
+@import "tailwindcss" source(none);
+
+@source "./index.html";
+@source "./app/**/*.{html,ts}";
+
+/* ── Temas ──────────────────────────────────────────────────────────────────
+   Los colores viven en variables CSS (--palette-*) que cambian según
+   data-theme en <html>. Las utilidades de Tailwind se generan con
+   @theme inline para que apunten siempre a esas variables en tiempo de
+   ejecución, incluidos los modificadores de opacidad (bg-accent/10, etc.). */
+
+:root,
+:root[data-theme="nothing"] {
+  color-scheme: dark;
+
+  /* Nothing · monocromo con rojo Glyph */
+  --palette-canvas: #050505;
+  --palette-panel: #101010;
+  --palette-surface: #2e2e2e;
+  --palette-line: #262626;
+  --palette-ink: #f2f2f2;
+  --palette-muted: #a1a1a1;
+  --palette-faint: #808080;
+  --palette-accent: #ff3b30;
+  --palette-accent-strong: #ff6b5e;
+  --palette-ink-dark: #050505;
+  --palette-danger: #ff453a;
+}
+
+:root[data-theme="catppuccin"] {
+  /* Catppuccin Mocha */
+  --palette-canvas: #1e1e2e;
+  --palette-panel: #181825;
+  --palette-surface: #45475a;
+  --palette-line: #313244;
+  --palette-ink: #cdd6f4;
+  --palette-muted: #a6adc8;
+  --palette-faint: #7f849c;
+  --palette-accent: #cba6f7;
+  --palette-accent-strong: #f5c2e7;
+  --palette-ink-dark: #11111b;
+  --palette-danger: #f38ba8;
+}
+
+:root[data-theme="gruvbox"] {
+  /* Gruvbox Dark */
+  --palette-canvas: #282828;
+  --palette-panel: #32302f;
+  --palette-surface: #504945;
+  --palette-line: #3c3836;
+  --palette-ink: #ebdbb2;
+  --palette-muted: #bdae93;
+  --palette-faint: #928374;
+  --palette-accent: #fabd2f;
+  --palette-accent-strong: #fe8019;
+  --palette-ink-dark: #1d2021;
+  --palette-danger: #fb4934;
+}
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --font-display: "Doto Variable", "Cascadia Code", Consolas, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--palette-canvas);
+  --color-panel: var(--palette-panel);
+  --color-surface: var(--palette-surface);
+  --color-line: var(--palette-line);
+  --color-ink: var(--palette-ink);
+  --color-muted: var(--palette-muted);
+  --color-faint: var(--palette-faint);
+  --color-accent: var(--palette-accent);
+  --color-accent-strong: var(--palette-accent-strong);
+  --color-ink-dark: var(--palette-ink-dark);
+  --color-danger: var(--palette-danger);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    color: var(--palette-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--palette-canvas);
+    /* Tinte ambiental muy suave, sin brillos neón ni patrón en el fondo. */
+    background-image:
+      radial-gradient(
+        1100px 520px at 85% -10%,
+        color-mix(in srgb, var(--palette-accent) 7%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        820px 440px at -10% 110%,
+        color-mix(in srgb, var(--palette-accent-strong) 5%, transparent),
+        transparent 62%
+      );
+    background-attachment: fixed;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--palette-accent);
+    color: var(--palette-ink-dark);
+  }
+
+  input::placeholder {
+    color: var(--palette-faint);
+    opacity: 1;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--palette-surface);
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--palette-muted);
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Tipografía de matriz de puntos (Doto) para marca, titulares, cifras y relojes. */
+  .display-dots {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-variation-settings: "ROND" 100;
+    letter-spacing: 0.02em;
+  }
+
+  /* Etiquetas técnicas en monoespaciada, mayúsculas y muy espaciadas. */
+  .tech {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Panel con rejilla de puntos (tarjetas, lienzo del hero, estados vacíos). */
+  .dot-surface {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-ink) 12%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 14px 14px;
+  }
+
+  /* Separador de puntos: cabecera, reproductor y drawer de cola. */
+  .dot-rule {
+    display: block;
+    height: 4px;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-muted) 55%, transparent) 1.15px,
+      transparent 1.5px
+    );
+    background-size: 8px 4px;
+    background-repeat: repeat-x;
+    background-position: center;
+    pointer-events: none;
+  }
+
+  /* Sliders de progreso y volumen: pista segmentada en puntitos y relleno con --fill. */
+  .range {
+    --fill: 0%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    margin: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        var(--palette-accent) 0 4px,
+        transparent 4px 8px
+      ),
+      repeating-linear-gradient(
+        to right,
+        color-mix(in srgb, var(--palette-muted) 45%, transparent) 0 4px,
+        transparent 4px 8px
+      );
+    background-size:
+      var(--fill) 4px,
+      100% 4px;
+    background-position:
+      left center,
+      left center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--palette-ink);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    transition: transform 0.12s;
+  }
+
+  .range:hover:not(:disabled)::-webkit-slider-thumb {
+    transform: scale(1.2);
+  }
+
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--palette-accent) 45%, transparent);
+  }
+
+  .range:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

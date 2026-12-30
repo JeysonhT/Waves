@@ -1,0 +1,163 @@
+@if (open()) {
+  <div
+    class="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
+    (click)="close.emit()"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="playback-queue"
+    class="fixed inset-y-0 right-0 z-50 flex w-[min(400px,92vw)] flex-col border-l border-line bg-panel/95 shadow-[-24px_0_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+    aria-label="Cola de reproducción"
+  >
+    <header class="relative flex flex-none items-center justify-between gap-3 px-5 pt-4 pb-4">
+      <div class="min-w-0">
+        <p class="tech text-accent"><span class="text-faint">02 /</span> Reproducción</p>
+        <h2 class="mt-1 flex items-baseline gap-2.5">
+          <span class="display-dots text-[28px] leading-none font-black uppercase">Cola</span>
+          <span class="tech truncate text-[10px] text-muted tabular-nums">
+            {{ items().length }} {{ items().length === 1 ? "pista" : "pistas" }}
+            @if (items().length > 0) {
+              · {{ formatTotalDuration(totalDurationMs()) }}
+            }
+          </span>
+        </h2>
+      </div>
+      <div class="flex flex-none items-center gap-1.5">
+        @if (items().length > 0) {
+          <button
+            class="inline-flex h-9 items-center rounded-full border border-line px-3.5 font-mono text-[10px] font-bold tracking-[0.12em] text-muted uppercase transition-colors hover:border-danger/50 hover:bg-danger/15 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            type="button"
+            (click)="clear.emit()"
+            title="Vaciar la cola y detener la reproducción"
+          >
+            Vaciar
+          </button>
+        }
+        <button
+          class="grid size-9 place-items-center rounded-full border border-line bg-transparent p-0 text-muted transition-colors hover:border-surface hover:bg-surface/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          type="button"
+          (click)="close.emit()"
+          aria-label="Cerrar cola"
+          title="Cerrar"
+        >
+          <span class="material-icons text-[19px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <span class="dot-rule absolute inset-x-0 bottom-0" aria-hidden="true"></span>
+    </header>
+
+    @if (items().length === 0) {
+      <div
+        class="dot-surface m-4 flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-line px-8 text-center"
+      >
+        <span class="text-faint">
+          <app-dot-matrix [columns]="7" [rows]="4" [dot]="3" [gap]="3" [active]="false" />
+        </span>
+        <h3 class="display-dots text-lg font-black uppercase">La cola está vacía</h3>
+        <p class="text-sm leading-relaxed text-muted">
+          Añade pistas con el botón
+          <span class="material-icons align-[-4px] text-[17px] text-accent" aria-hidden="true"
+            >playlist_add</span
+          >
+          de la biblioteca. Al reproducir una canción por primera vez, la cola se
+          llena con tu biblioteca en el orden actual.
+        </p>
+      </div>
+    } @else {
+      <p class="flex-none px-5 pt-3.5 pb-1 font-mono text-[10.5px] leading-relaxed text-faint">
+        Arrastra una pista o usa las flechas para reordenar. Haz clic para reproducirla.
+      </p>
+      <ol
+        class="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 py-3"
+        aria-label="Pistas en cola"
+      >
+        @for (item of items(); track item.id; let i = $index) {
+          <li
+            [class]="itemClass(i)"
+            draggable="true"
+            (dragstart)="onDragStart($event, i)"
+            (dragover)="onDragOver($event, i)"
+            (dragleave)="onDragLeave(i)"
+            (drop)="onDrop($event, i)"
+            (dragend)="onDragEnd()"
+          >
+            <span
+              [class]="dragHandleClass()"
+              title="Arrastrar para reordenar"
+              aria-hidden="true"
+              >drag_indicator</span
+            >
+            <button
+              class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg border-0 bg-transparent px-1 py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              type="button"
+              (click)="play.emit(i)"
+              [title]="'Reproducir «' + item.track.title + '»'"
+            >
+              <span [class]="badgeClass(i)">
+                @if (isCurrent(i)) {
+                  <app-dot-matrix
+                    [columns]="3"
+                    [rows]="3"
+                    [dot]="2.5"
+                    [gap]="2"
+                    [active]="isPlaying()"
+                  />
+                } @else {
+                  <span class="font-mono text-[11px] font-bold tabular-nums">{{
+                    (i + 1).toString().padStart(2, "0")
+                  }}</span>
+                }
+              </span>
+              <span class="min-w-0 flex-1">
+                <span
+                  class="block truncate text-[13px] font-semibold"
+                  [class.text-accent]="isCurrent(i)"
+                  [class.text-ink]="!isCurrent(i)"
+                  >{{ item.track.title }}</span
+                >
+                <span
+                  class="block truncate font-mono text-[10.5px] tracking-[0.02em] text-muted"
+                >
+                  {{ item.track.artist ?? "Artista desconocido" }} ·
+                  {{ formatDuration(item.track.durationMs) }}
+                </span>
+              </span>
+            </button>
+            <div class="flex flex-none items-center">
+              <button
+                [class]="iconButtonClass"
+                type="button"
+                (click)="move.emit({ from: i, to: i - 1 })"
+                [disabled]="i === 0"
+                [attr.aria-label]="'Subir ' + item.track.title"
+                title="Subir"
+              >
+                <span class="material-icons text-[17px]" aria-hidden="true">arrow_upward</span>
+              </button>
+              <button
+                [class]="iconButtonClass"
+                type="button"
+                (click)="move.emit({ from: i, to: i + 1 })"
+                [disabled]="i === items().length - 1"
+                [attr.aria-label]="'Bajar ' + item.track.title"
+                title="Bajar"
+              >
+                <span class="material-icons text-[17px]" aria-hidden="true">arrow_downward</span>
+              </button>
+              <button
+                [class]="iconButtonClass"
+                type="button"
+                (click)="remove.emit(i)"
+                [attr.aria-label]="'Quitar ' + item.track.title + ' de la cola'"
+                title="Quitar de la cola"
+              >
+                <span class="material-icons text-[17px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </li>
+        }
+      </ol>
+    }
+  </aside>
+}

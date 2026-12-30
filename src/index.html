@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" data-theme="nothing">
+  <head>
+    <meta charset="utf-8" />
+    <title>WaveView</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050505" />
+    <script>
+      // Aplica el último tema antes del primer pintado para evitar parpadeos.
+      // La copia definitiva vive en session.json (Rust); localStorage solo
+      // sirve de caché síncrona para el arranque.
+      try {
+        var savedTheme = localStorage.getItem("waveview.theme");
+        if (
+          savedTheme === "nothing" ||
+          savedTheme === "catppuccin" ||
+          savedTheme === "gruvbox"
+        ) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<section class="m-auto flex w-full max-w-[700px] flex-col items-center gap-5 py-4 text-center">
+  <div
+    class="dot-surface relative grid w-full place-items-center overflow-hidden rounded-[28px] border border-line bg-panel/70 px-6 pt-12 pb-10"
+  >
+    <span class="tech absolute top-4 left-5 text-faint">WV–01 / Motor de audio</span>
+    <span class="tech absolute top-4 right-5 flex items-center gap-1.5 text-accent">
+      <span
+        class="inline-block size-1.5 rounded-full bg-accent"
+        [class.animate-pulse]="scanning()"
+        aria-hidden="true"
+      ></span>
+      {{ scanning() ? "Escaneando" : "Listo" }}
+    </span>
+    <span class="tech absolute bottom-4 left-5 text-faint">Matriz de puntos</span>
+    <span class="tech absolute right-5 bottom-4 text-faint">Rust · Rodio</span>
+
+    <span class="text-accent" aria-hidden="true">
+      <app-dot-matrix [columns]="19" [rows]="7" [dot]="6" [gap]="5" [active]="true" />
+    </span>
+  </div>
+
+  <p class="tech text-accent">// Reproductor local</p>
+  <h1
+    class="display-dots max-w-[20ch] text-[clamp(30px,4.4vw,46px)] leading-[0.98] font-black text-balance uppercase"
+  >
+    Tu música, indexada a toda velocidad.
+  </h1>
+  <p class="max-w-[54ch] text-[15px] leading-[1.65] text-muted text-pretty">
+    Elige una carpeta y WaveView recorrerá todas sus subcarpetas con Rust para
+    extraer título, artista, álbum, duración y calidad de cada pista. Haz clic
+    en cualquier pista para escucharla con el motor nativo de audio.
+  </p>
+
+  <button
+    class="mt-1 inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-transparent bg-linear-to-r from-accent to-accent-strong px-7 font-mono text-[12px] font-bold tracking-[0.14em] text-ink-dark uppercase shadow-[0_8px_18px_-10px_rgba(0,0,0,0.75)] transition hover:brightness-[1.06] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-65"
+    type="button"
+    (click)="chooseFolder.emit()"
+    [disabled]="scanning()"
+  >
+    @if (scanning()) {
+      <span
+        class="size-4 flex-none animate-spin rounded-full border-2 border-current border-r-transparent"
+        aria-hidden="true"
+      ></span>
+      Analizando biblioteca…
+    } @else {
+      <span class="material-icons text-[19px]" aria-hidden="true">folder_open</span>
+      Elegir carpeta de música
+    }
+  </button>
+
+  <p class="tech mt-1 text-[9.5px] text-faint">
+    MP3 · FLAC · WAV · OGG · OPUS · M4A · AAC · AIFF · APE · WavPack
+  </p>
+</section>

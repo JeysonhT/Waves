@@ -1,0 +1,41 @@
+<section class="flex flex-wrap items-center gap-3">
+  <label
+    class="flex h-10 min-w-0 max-w-[560px] flex-[1_1_280px] items-center gap-2.5 rounded-full border border-line bg-panel/75 px-4 transition focus-within:border-accent/60 focus-within:ring-[3px] focus-within:ring-accent/10"
+  >
+    <span class="material-icons flex-none text-[19px] text-faint" aria-hidden="true">search</span>
+    <input
+      class="h-full min-w-0 flex-1 border-0 bg-transparent text-sm outline-none placeholder:font-mono placeholder:text-[12px] placeholder:tracking-[0.03em] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+      type="search"
+      placeholder="Buscar título, artista, álbum o archivo…"
+      aria-label="Buscar canciones"
+      autocomplete="off"
+      spellcheck="false"
+      [value]="query()"
+      (input)="onSearch($event)"
+    />
+    @if (query()) {
+      <button
+        class="grid size-[22px] flex-none place-items-center rounded-full border-0 bg-surface/45 p-0 text-muted transition hover:bg-surface/75 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        type="button"
+        aria-label="Limpiar búsqueda"
+        (click)="clearSearch()"
+      >
+        <span class="material-icons text-[15px]" aria-hidden="true">close</span>
+      </button>
+    }
+  </label>
+
+  <span class="tech mr-auto text-muted tabular-nums" aria-live="polite">
+    {{ visibleCount() }} / {{ totalCount() }} pistas
+  </span>
+
+  <button
+    class="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-line bg-panel/60 px-4 font-mono text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-ink uppercase transition hover:border-surface hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-65"
+    type="button"
+    (click)="rescan.emit()"
+    [disabled]="scanning()"
+  >
+    <span class="material-icons text-[17px]" aria-hidden="true">refresh</span>
+    Actualizar
+  </button>
+</section>
