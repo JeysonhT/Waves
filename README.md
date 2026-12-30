@@ -37,7 +37,7 @@ Reproductor de archivos multimedia de escritorio construido con **Tauri 2 (Rust)
 - Cada tema redefine las variables `--palette-*` en `:root[data-theme="…"]`; las utilidades se generan con `@theme inline` para que también los modificadores de opacidad (`bg-accent/10`, `border-line/60`, etc.) sigan el tema en tiempo de ejecución.
 - El tema se guarda en `session.json` y se replica en `localStorage` como caché síncrona para pintar el tema correcto antes de cargar la sesión (sin parpadeo).
 - Iconografía con **Material Icons** (`material-icons`, fuente incluida localmente en el bundle para funcionar sin conexión).
-- Ventana de escritorio limitada a un tamaño máximo de **1200 × 800** (mínimo 820 × 560).
+- Ventana de escritorio limitada a un tamaño máximo de **1200 × 800** (mínimo 820 × 560), sin marco nativo (`decorations: false`): la barra de título es propia (`app-title-bar`), con zona de arrastre, botones de minimizar/cerrar (y maximizar solo si la ventana es maximizable) y tiradores invisibles en bordes y esquinas para redimensionar; conserva la sombra nativa.
 
 ### Arquitectura del frontend (Angular 22 con signals)
 
@@ -45,7 +45,7 @@ Reproductor de archivos multimedia de escritorio construido con **Tauri 2 (Rust)
 - `src/app/services/` — `music-library.service.ts` (puente con los comandos Tauri) y `theme.service.ts` (tema activo, menú, paletas y caché en `localStorage`).
 - `src/app/core/` — `format.ts` (duraciones, tamaños, detalles de pista) y `tracks.ts` (tipos y comparadores de ordenación).
 - `src/app/components/` — componentes standalone con `input()` / `output()` / `model()`:
-  - `app-header` (marca, selector de tema, cola y carpeta), `theme-picker`, `dot-matrix`, `scan-progress`.
+  - `app-title-bar` (barra de título propia y tiradores de redimensionado), `app-header` (marca, selector de tema, cola y carpeta), `theme-picker`, `dot-matrix`, `scan-progress`.
   - `library-overview`, `library-toolbar`, `track-table`, `empty-panel`, `welcome-screen`.
   - `player-bar` (transporte, progreso y volumen) y `queue-drawer` (cola con arrastrar/soltar).
 - Estilos globales y tokens en `src/styles.css`; cada componente solo lleva su plantilla (y estilos propios cuando son específicos, como la matriz de puntos o la barra de escaneo).

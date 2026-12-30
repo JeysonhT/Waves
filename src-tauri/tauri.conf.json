@@ -20,6 +20,8 @@
         "maxWidth": 1200,
         "maxHeight": 800,
         "center": true,
+        "decorations": false,
+        "shadow": true,
         "maximizable": false
       }
     ],

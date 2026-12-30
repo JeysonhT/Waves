@@ -1,0 +1,70 @@
+<header
+  class="relative z-30 flex h-[var(--titlebar-height)] flex-none items-center justify-between gap-3 border-b border-line/70 bg-panel/80 pr-1.5 pl-3 backdrop-blur-md select-none"
+  data-tauri-drag-region
+  (dblclick)="onBarDoubleClick($event)"
+>
+  <div class="pointer-events-none flex min-w-0 items-center gap-2.5">
+    <span class="flex-none text-accent" aria-hidden="true">
+      <app-dot-matrix [columns]="4" [rows]="2" [dot]="2.4" [gap]="2" />
+    </span>
+    <span class="tech text-[9.5px] leading-none text-ink">Waveview</span>
+    <span
+      class="inline-block size-1 flex-none rounded-full bg-faint"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="tech hidden truncate text-[9px] leading-none text-faint sm:inline"
+      >Reproductor local · Rust audio</span
+    >
+  </div>
+
+  @if (available()) {
+    <div class="flex flex-none items-center gap-1" data-tauri-drag-region="false">
+      <button
+        class="grid size-7 place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-surface/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        type="button"
+        (click)="minimize()"
+        aria-label="Minimizar ventana"
+        title="Minimizar"
+      >
+        <span class="material-icons text-[17px]" aria-hidden="true">remove</span>
+      </button>
+
+      @if (maximizable()) {
+        <button
+          class="grid size-7 place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-surface/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          type="button"
+          (click)="toggleMaximize()"
+          [attr.aria-label]="
+            maximized() ? 'Restaurar ventana' : 'Maximizar ventana'
+          "
+          [title]="maximized() ? 'Restaurar' : 'Maximizar'"
+        >
+          <span class="material-icons text-[16px]" aria-hidden="true">{{
+            maximized() ? "filter_none" : "crop_square"
+          }}</span>
+        </button>
+      }
+
+      <button
+        class="grid size-7 place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-danger hover:text-ink-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        type="button"
+        (click)="close()"
+        aria-label="Cerrar ventana"
+        title="Cerrar"
+      >
+        <span class="material-icons text-[17px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  }
+</header>
+
+@if (available() && !maximized()) {
+  @for (handle of resizeHandles; track handle.direction) {
+    <div
+      [class]="handle.class"
+      (mousedown)="startResize(handle.direction, $event)"
+      aria-hidden="true"
+    ></div>
+  }
+}

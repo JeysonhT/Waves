@@ -15,6 +15,9 @@
 :root[data-theme="nothing"] {
   color-scheme: dark;
 
+  /* Altura de la barra de título propia (la usan el scan-progress y el chrome). */
+  --titlebar-height: 38px;
+
   /* Nothing · monocromo con rojo Glyph */
   --palette-canvas: #050505;
   --palette-panel: #101010;

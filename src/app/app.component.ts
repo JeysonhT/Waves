@@ -13,6 +13,7 @@ import { LibraryToolbarComponent } from "./components/library-toolbar/library-to
 import { PlayerBarComponent } from "./components/player-bar/player-bar.component";
 import { QueueDrawerComponent } from "./components/queue-drawer/queue-drawer.component";
 import { ScanProgressComponent } from "./components/scan-progress/scan-progress.component";
+import { TitleBarComponent } from "./components/title-bar/title-bar.component";
 import { TrackTableComponent } from "./components/track-table/track-table.component";
 import { WelcomeScreenComponent } from "./components/welcome-screen/welcome-screen.component";
 import {
@@ -63,6 +64,7 @@ function createQueueId(): string {
     PlayerBarComponent,
     QueueDrawerComponent,
     ScanProgressComponent,
+    TitleBarComponent,
     TrackTableComponent,
     WelcomeScreenComponent,
   ],

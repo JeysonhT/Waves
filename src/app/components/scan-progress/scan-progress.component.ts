@@ -12,7 +12,9 @@ import { Component, input } from "@angular/core";
     .scan-track {
       pointer-events: none;
       position: fixed;
-      inset: 0 0 auto 0;
+      top: var(--titlebar-height, 0px);
+      right: 0;
+      left: 0;
       z-index: 60;
       height: 3px;
       overflow: hidden;

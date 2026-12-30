@@ -1,6 +1,8 @@
 <app-scan-progress [active]="scanning()" />
 
 <div class="flex h-screen flex-col overflow-hidden">
+  <app-title-bar />
+
   <app-header
     [folder]="folder()"
     [scanning]="scanning()"
