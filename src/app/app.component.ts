@@ -6,6 +6,15 @@ import {
   signal,
 } from "@angular/core";
 import type { UnlistenFn } from "@tauri-apps/api/event";
+import { isTauri } from "@tauri-apps/api/core";
+import {
+  LogicalPosition,
+  LogicalSize,
+  PhysicalPosition,
+  PhysicalSize,
+  getCurrentWindow,
+  type Window,
+} from "@tauri-apps/api/window";
 import { AppHeaderComponent } from "./components/app-header/app-header.component";
 import { EmptyPanelComponent } from "./components/empty-panel/empty-panel.component";
 import { LibraryOverviewComponent } from "./components/library-overview/library-overview.component";
@@ -16,6 +25,7 @@ import { ScanProgressComponent } from "./components/scan-progress/scan-progress.
 import { TitleBarComponent } from "./components/title-bar/title-bar.component";
 import { TrackTableComponent } from "./components/track-table/track-table.component";
 import { WelcomeScreenComponent } from "./components/welcome-screen/welcome-screen.component";
+import { WidgetPlayerComponent } from "./components/widget-player/widget-player.component";
 import {
   compareTracks,
   defaultSortDirection,
@@ -36,6 +46,17 @@ import { ThemeService } from "./services/theme.service";
 const DEFAULT_VOLUME = 0.8;
 const PERSIST_INTERVAL_MS = 3_000;
 const PERSIST_DEBOUNCE_MS = 250;
+
+// Ventana completa (coincide con tauri.conf.json) y ventana compacta (widget).
+const FULL_MIN_WIDTH = 820;
+const FULL_MIN_HEIGHT = 560;
+const FULL_MAX_WIDTH = 1200;
+const FULL_MAX_HEIGHT = 800;
+const FULL_DEFAULT_WIDTH = 1100;
+const FULL_DEFAULT_HEIGHT = 720;
+const WIDGET_WIDTH = 250;
+const WIDGET_HEIGHT = 250;
+const WIDGET_MARGIN = 16;
 
 let queueIdCounter = 0;
 
@@ -67,6 +88,7 @@ function createQueueId(): string {
     TitleBarComponent,
     TrackTableComponent,
     WelcomeScreenComponent,
+    WidgetPlayerComponent,
   ],
   templateUrl: "./app.component.html",
   host: { "(document:keydown.escape)": "onEscape()" },
@@ -96,6 +118,16 @@ export class AppComponent {
   readonly queue = signal<QueueItem[]>([]);
   readonly queueIndex = signal<number | null>(null);
   readonly queueOpen = signal(false);
+
+  // ── Vista compacta (widget) ──────────────────────────────────────────────
+  readonly widgetMode = signal(false);
+  private readonly window: Window | null = isTauri() ? getCurrentWindow() : null;
+  private fullWindowBounds: {
+    width: number;
+    height: number;
+    x: number;
+    y: number;
+  } | null = null;
 
   private unlistenPlayback: UnlistenFn | null = null;
   private destroyed = false;
@@ -487,8 +519,85 @@ export class AppComponent {
   }
 
   onEscape(): void {
+    if (this.widgetMode()) {
+      void this.toggleWidgetMode();
+      return;
+    }
     if (this.theme.closeMenu()) return;
     if (this.queueOpen()) this.queueOpen.set(false);
+  }
+
+  // ── Vista compacta (widget) ──────────────────────────────────────────────
+
+  /** Alterna entre la vista completa y el widget con un solo clic. */
+  async toggleWidgetMode(): Promise<void> {
+    const next = !this.widgetMode();
+    if (next) {
+      this.theme.closeMenu();
+      this.queueOpen.set(false);
+    }
+    this.widgetMode.set(next);
+    await this.applyWindowMode(next);
+  }
+
+  /** Encoge la ventana al tamaño del widget y la devuelve a su tamaño y sitio. */
+  private async applyWindowMode(widget: boolean): Promise<void> {
+    const win = this.window;
+    if (!win) return;
+    try {
+      if (widget) {
+        const [size, position] = await Promise.all([
+          win.outerSize(),
+          win.outerPosition(),
+        ]);
+        this.fullWindowBounds = {
+          width: size.width,
+          height: size.height,
+          x: position.x,
+          y: position.y,
+        };
+        await win.setMinSize(new LogicalSize(WIDGET_WIDTH, WIDGET_HEIGHT));
+        await win.setMaxSize(new LogicalSize(WIDGET_WIDTH, WIDGET_HEIGHT));
+        await win.setSize(new LogicalSize(WIDGET_WIDTH, WIDGET_HEIGHT));
+        // El área disponible de la pantalla excluye la barra de tareas.
+        const screen = window.screen as Screen & {
+          availLeft?: number;
+          availTop?: number;
+        };
+        const availLeft = screen.availLeft ?? 0;
+        const availTop = screen.availTop ?? 0;
+        if (
+          screen.availWidth >= WIDGET_WIDTH &&
+          screen.availHeight >= WIDGET_HEIGHT
+        ) {
+          const x =
+            availLeft + screen.availWidth - WIDGET_WIDTH - WIDGET_MARGIN;
+          const y =
+            availTop + screen.availHeight - WIDGET_HEIGHT - WIDGET_MARGIN;
+          await win.setPosition(
+            new LogicalPosition(Math.round(x), Math.round(y)),
+          );
+        } else {
+          await win.center();
+        }
+        return;
+      }
+
+      await win.setMinSize(new LogicalSize(FULL_MIN_WIDTH, FULL_MIN_HEIGHT));
+      await win.setMaxSize(new LogicalSize(FULL_MAX_WIDTH, FULL_MAX_HEIGHT));
+      const bounds = this.fullWindowBounds;
+      if (bounds) {
+        await win.setSize(new PhysicalSize(bounds.width, bounds.height));
+        await win.setPosition(new PhysicalPosition(bounds.x, bounds.y));
+      } else {
+        await win.setSize(
+          new LogicalSize(FULL_DEFAULT_WIDTH, FULL_DEFAULT_HEIGHT),
+        );
+        await win.center();
+      }
+    } catch {
+      // Sin permisos de ventana la app cambia de vista sin redimensionar.
+    }
   }
 
   /** Al abrir el selector de temas se cierra la cola para evitar solapes. */

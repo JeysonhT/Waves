@@ -3,6 +3,7 @@ import {
   DestroyRef,
   OnInit,
   inject,
+  output,
   signal,
 } from "@angular/core";
 import { isTauri } from "@tauri-apps/api/core";
@@ -45,6 +46,9 @@ export class TitleBarComponent implements OnInit {
   private destroyed = false;
 
   /** Fuera de Tauri (vista previa en navegador) no hay controles de ventana. */
+  /** Pide al contenedor cambiar a la vista compacta (widget). */
+  readonly widgetModeToggle = output<void>();
+
   protected readonly available = signal(this.window !== null);
   protected readonly maximizable = signal(false);
   protected readonly maximized = signal(false);

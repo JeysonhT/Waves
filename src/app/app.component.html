@@ -1,7 +1,29 @@
-<app-scan-progress [active]="scanning()" />
+@if (!widgetMode()) {
+  <app-scan-progress [active]="scanning()" />
+}
 
+@if (widgetMode()) {
+  <app-widget-player
+    [track]="nowPlaying()"
+    [status]="playbackStatus()"
+    [statusLabel]="statusLabel()"
+    [playButtonLabel]="playButtonLabel()"
+    [positionMs]="positionMs()"
+    [durationMs]="durationMs()"
+    [seekFill]="seekFill()"
+    [canSeek]="canSeek()"
+    [hasPrevious]="previousTrack() !== null"
+    [hasNext]="nextTrack() !== null"
+    (togglePlayback)="togglePlayback()"
+    (previous)="playPrevious()"
+    (next)="playNext()"
+    (seekInput)="onSeekInput($event)"
+    (seekCommit)="onSeekCommit($event)"
+    (restore)="toggleWidgetMode()"
+  />
+} @else {
 <div class="flex h-screen flex-col overflow-hidden">
-  <app-title-bar />
+  <app-title-bar (widgetModeToggle)="toggleWidgetMode()" />
 
   <app-header
     [folder]="folder()"
@@ -112,3 +134,4 @@
     (clear)="clearQueue()"
   />
 </div>
+}
