@@ -6,7 +6,7 @@
     "analytics": false
   },
   "projects": {
-    "waveview": {
+    "waves": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -66,10 +66,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "waveview:build:production"
+              "buildTarget": "waves:build:production"
             },
             "development": {
-              "buildTarget": "waveview:build:development"
+              "buildTarget": "waves:build:development"
             }
           },
           "defaultConfiguration": "development"

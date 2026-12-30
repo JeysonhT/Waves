@@ -1,18 +1,18 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "waveview",
+  "productName": "waves",
   "version": "0.1.0",
-  "identifier": "com.jeysonhdev.waveview",
+  "identifier": "com.jeysonhdev.waves",
   "build": {
     "beforeDevCommand": "pnpm start",
     "devUrl": "http://localhost:1420",
     "beforeBuildCommand": "pnpm build",
-    "frontendDist": "../dist/waveview/browser"
+    "frontendDist": "../dist/waves/browser"
   },
   "app": {
     "windows": [
       {
-        "title": "Waveview",
+        "title": "Waves",
         "width": 1100,
         "height": 720,
         "minWidth": 820,

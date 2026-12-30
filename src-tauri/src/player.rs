@@ -82,7 +82,7 @@ enum PlayerCommand {
 /// Manejador del reproductor que Tauri guarda como estado global.
 ///
 /// El `OutputStream` de rodio no es `Send`, así que vive en un hilo dedicado
-/// (`waveview-audio`). Este tipo solo guarda el canal para enviarle órdenes y
+/// (`waves-audio`). Este tipo solo guarda el canal para enviarle órdenes y
 /// una copia del último estado para consultarlo desde cualquier comando.
 #[derive(Clone)]
 pub struct AudioPlayer {
@@ -108,7 +108,7 @@ impl AudioPlayer {
 
         let thread_shared = Arc::clone(&shared);
         let spawned = thread::Builder::new()
-            .name("waveview-audio".into())
+            .name("waves-audio".into())
             .spawn(move || audio_thread(thread_shared, commands_rx, init_tx, notify));
 
         let init_error = match spawned {
@@ -567,7 +567,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("waveview-{name}-{unique}"));
+        let dir = std::env::temp_dir().join(format!("waves-{name}-{unique}"));
         fs::create_dir_all(&dir).unwrap();
         dir
     }

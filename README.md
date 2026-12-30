@@ -1,4 +1,4 @@
-# WaveView
+# Waves
 
 Reproductor de archivos multimedia de escritorio construido con **Tauri 2 (Rust) + Angular 22 + Tailwind CSS v4**.
 
@@ -13,7 +13,7 @@ Reproductor de archivos multimedia de escritorio construido con **Tauri 2 (Rust)
 
 ### Bloque 02 — Reproducción nativa
 
-- Motor de audio en Rust con `rodio` + Symphonia, en un hilo dedicado (`waveview-audio`).
+- Motor de audio en Rust con `rodio` + Symphonia, en un hilo dedicado (`waves-audio`).
 - Formatos reproducibles: MP3, FLAC, WAV, OGG Vorbis, M4A/MP4/AAC, AIFF y ALAC.
 - Controles: reproducir/pausar, anterior, siguiente, detener, barra de progreso con búsqueda de posición y volumen con silencio.
 - Auto-avance a la siguiente pista de la cola al terminar una canción.
@@ -24,7 +24,7 @@ Reproductor de archivos multimedia de escritorio construido con **Tauri 2 (Rust)
 - Panel lateral de **cola**: añadir pistas desde la biblioteca, reproducir cualquier entrada, quitar, vaciar y **reordenar arrastrando y soltando** o con los botones de subir/bajar (también accesibles por teclado).
 - La primera vez que se reproduce una pista, la cola se llena con la biblioteca en el orden actual de la tabla; las pistas añadidas o quitadas después definen el orden de reproducción y el auto-avance.
 - **Sesión persistente** en `session.json` dentro de la carpeta de datos de la app (Rust): última carpeta, cola completa, pista activa, posición, volumen y tema visual.
-- Al abrir WaveView se vuelve a escanear la última carpeta y la última pista queda cargada **en pausa en el punto donde se dejó**, lista para continuar.
+- Al abrir Waves se vuelve a escanear la última carpeta y la última pista queda cargada **en pausa en el punto donde se dejó**, lista para continuar.
 
 ### Interfaz, temas y línea de diseño Nothing
 

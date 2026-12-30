@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from "@angular/core";
 import type { ThemeId } from "./music-library.service";
 
-const THEME_STORAGE_KEY = "waveview.theme";
+const THEME_STORAGE_KEY = "waves.theme";
 const DEFAULT_THEME: ThemeId = "nothing";
 
 export interface ThemeOption {

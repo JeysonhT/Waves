@@ -26,7 +26,7 @@ pub struct QueueItem {
     pub track: Track,
 }
 
-/// Sesión que WaveView recuerda entre arranques: última carpeta abierta,
+/// Sesión que Waves recuerda entre arranques: última carpeta abierta,
 /// cola de reproducción, pista activa, posición, volumen y tema visual.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -127,7 +127,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("waveview-{name}-{unique}"));
+        let dir = std::env::temp_dir().join(format!("waves-{name}-{unique}"));
         fs::create_dir_all(&dir).unwrap();
         dir
     }

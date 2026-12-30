@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Fondo redondeado estilo Nothing: negro puro con borde sutil -->
+  <rect x="36" y="36" width="952" height="952" rx="214" fill="#050505" stroke="#262626" stroke-width="10"/>
+
+  <!-- Matriz 7x5: W en puntos rojos, puntos apagados muy tenues -->
+  <!-- Columnas 0..6, filas 0..4; paso 118, radio 42 -->
+  <g>
+    <!-- Fila 0 -->
+    <circle cx="158" cy="276" r="42" fill="#ff3b30"/>
+    <circle cx="276" cy="276" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="394" cy="276" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="512" cy="276" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="630" cy="276" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="748" cy="276" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="866" cy="276" r="42" fill="#ff3b30"/>
+    <!-- Fila 1 -->
+    <circle cx="158" cy="394" r="42" fill="#ff3b30"/>
+    <circle cx="276" cy="394" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="394" cy="394" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="512" cy="394" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="630" cy="394" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="748" cy="394" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="866" cy="394" r="42" fill="#ff3b30"/>
+    <!-- Fila 2 -->
+    <circle cx="158" cy="512" r="42" fill="#ff3b30"/>
+    <circle cx="276" cy="512" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="394" cy="512" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="512" cy="512" r="42" fill="#ff3b30"/>
+    <circle cx="630" cy="512" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="748" cy="512" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="866" cy="512" r="42" fill="#ff3b30"/>
+    <!-- Fila 3 -->
+    <circle cx="158" cy="630" r="42" fill="#ff3b30"/>
+    <circle cx="276" cy="630" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="394" cy="630" r="42" fill="#ff3b30"/>
+    <circle cx="512" cy="630" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="630" cy="630" r="42" fill="#ff3b30"/>
+    <circle cx="748" cy="630" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="866" cy="630" r="42" fill="#ff3b30"/>
+    <!-- Fila 4 -->
+    <circle cx="158" cy="748" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="276" cy="748" r="42" fill="#ff3b30"/>
+    <circle cx="394" cy="748" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="512" cy="748" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="630" cy="748" r="42" fill="#ffffff" opacity="0.09"/>
+    <circle cx="748" cy="748" r="42" fill="#ff3b30"/>
+    <circle cx="866" cy="748" r="42" fill="#ffffff" opacity="0.09"/>
+  </g>
+</svg>

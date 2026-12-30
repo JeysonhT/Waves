@@ -2,7 +2,7 @@
 <html lang="es" data-theme="nothing">
   <head>
     <meta charset="utf-8" />
-    <title>WaveView</title>
+    <title>Waves</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
@@ -12,7 +12,7 @@
       // La copia definitiva vive en session.json (Rust); localStorage solo
       // sirve de caché síncrona para el arranque.
       try {
-        var savedTheme = localStorage.getItem("waveview.theme");
+        var savedTheme = localStorage.getItem("waves.theme") || localStorage.getItem("waveview.theme");
         if (
           savedTheme === "nothing" ||
           savedTheme === "catppuccin" ||
