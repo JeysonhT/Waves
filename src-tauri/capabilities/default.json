@@ -12,6 +12,15 @@
     "core:window:allow-is-maximizable",
     "core:window:allow-is-maximized",
     "core:window:allow-toggle-maximize",
+    "core:window:allow-set-size",
+    "core:window:allow-set-min-size",
+    "core:window:allow-set-max-size",
+    "core:window:allow-set-position",
+    "core:window:allow-outer-size",
+    "core:window:allow-outer-position",
+    "core:window:allow-center",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-is-always-on-top",
     "opener:default",
     "dialog:allow-open"
   ]
