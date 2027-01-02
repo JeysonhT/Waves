@@ -14,12 +14,15 @@
     ></span>
     <span
       class="tech hidden truncate text-[9px] leading-none text-faint sm:inline"
-      >Reproductor local · Rust audio</span
+      >Powered by Rodio</span
     >
   </div>
 
   @if (available()) {
-    <div class="flex flex-none items-center gap-1" data-tauri-drag-region="false">
+    <div
+      class="flex flex-none items-center gap-1"
+      data-tauri-drag-region="false"
+    >
       <button
         class="grid size-7 place-items-center rounded-full border-0 bg-transparent p-0 text-muted transition-colors hover:bg-surface/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         type="button"
@@ -39,7 +42,9 @@
         aria-label="Minimizar ventana"
         title="Minimizar"
       >
-        <span class="material-icons text-[17px]" aria-hidden="true">remove</span>
+        <span class="material-icons text-[17px]" aria-hidden="true"
+          >remove</span
+        >
       </button>
 
       @if (maximizable()) {

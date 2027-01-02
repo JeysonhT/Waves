@@ -2,7 +2,10 @@
   class="relative flex h-screen flex-col overflow-hidden bg-canvas text-ink"
   aria-label="Reproductor compacto"
 >
-  <span class="dot-rule absolute inset-x-0 top-0 z-10" aria-hidden="true"></span>
+  <span
+    class="dot-rule absolute inset-x-0 top-0 z-10"
+    aria-hidden="true"
+  ></span>
 
   <header
     class="flex h-8 flex-none items-center justify-between gap-2 border-b border-line/70 bg-panel/80 pr-1.5 pl-3 select-none"
@@ -12,13 +15,13 @@
       <span class="flex-none text-accent" aria-hidden="true">
         <app-dot-matrix [columns]="4" [rows]="2" [dot]="2.2" [gap]="1.8" />
       </span>
-      <span class="tech text-[9px] leading-none text-ink">Waveview</span>
+      <span class="tech text-[9px] leading-none text-ink">Waves</span>
       <span
         class="inline-block size-1 flex-none rounded-full bg-faint"
         aria-hidden="true"
       ></span>
       <span class="tech truncate text-[8.5px] leading-none text-faint"
-        >Modo widget</span
+        >Widget</span
       >
     </div>
 
